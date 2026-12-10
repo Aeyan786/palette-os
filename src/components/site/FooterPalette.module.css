@@ -1,0 +1,159 @@
+.wrapper {
+  background: #ffffff;
+}
+
+/* ---------- Swatch strip ---------- */
+.strip {
+  display: flex;
+  height: 64px;
+}
+
+.swatch {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  background: var(--sw);
+  color: var(--on);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: flex-grow 0.5s var(--ease-fluid), filter 0.3s;
+}
+
+.swatch:focus-visible {
+  outline: 3px solid #111113;
+  outline-offset: -3px;
+  border-radius: 0;
+}
+
+.active {
+  flex-grow: 2.4;
+}
+
+.strip:hover .swatch:not(.active) {
+  filter: saturate(0.85) brightness(0.96);
+}
+
+.swatch[aria-pressed='true']::after {
+  content: '';
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--on);
+  opacity: 0.9;
+}
+
+.label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.2;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.3s, transform 0.4s var(--ease-spring);
+}
+
+.active .label {
+  opacity: 1;
+  transform: none;
+}
+
+.name {
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.hex {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  opacity: 0.85;
+}
+
+/* ---------- Wordmark ---------- */
+.mega {
+  width: 100%;
+  padding: 18px 0 24px;
+  overflow: hidden;
+  text-align: center;
+}
+
+.wordmark {
+  font-family: var(--sans);
+  font-size: clamp(3.8rem, 14.8vw, 16.5rem);
+  font-weight: 800;
+  line-height: 0.82;
+  letter-spacing: -0.048em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  user-select: none;
+  transform: scaleY(0.96);
+}
+
+.wordmark span {
+  display: inline-block;
+  transition: color 0.55s var(--ease-fluid);
+}
+
+.space {
+  width: 0.22em;
+}
+
+.readout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 1.6em;
+  margin-top: 14px;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  font-weight: 500;
+}
+
+.readoutDot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.readoutHex {
+  font-family: var(--mono);
+  color: var(--ink-primary);
+}
+
+.readoutWhere {
+  color: var(--ink-muted);
+}
+
+.hintTouch {
+  display: none;
+}
+
+@media (hover: none) {
+  .hintPointer {
+    display: none;
+  }
+  .hintTouch {
+    display: inline;
+  }
+}
+
+@media (max-width: 640px) {
+  .strip {
+    height: 52px;
+  }
+  .active {
+    flex-grow: 1.6;
+  }
+  .label {
+    display: none;
+  }
+  .readoutWhere {
+    display: none;
+  }
+}

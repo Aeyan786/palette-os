@@ -1,6 +1,14 @@
 # Dependencies
 node_modules/
-package-lock.json
+
+# Next.js build output
+.next/
+out/
+build/
+
+# Environment (Supabase / AI keys later)
+.env*.local
+.env
 
 # Operating System & IDE
 .DS_Store
@@ -13,7 +21,6 @@ Thumbs.db
 .agents/
 .kombai/
 
-# Large temporary scratch videos & nested duplicate folders
-palette-os/
-screen-capture.webm
+# Logs
 *.log
+npm-debug.log*

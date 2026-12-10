@@ -1,0 +1,64 @@
+/* Scenery tones: every fill is a mix of the palette's secondary with the page or the ink. */
+
+.sky {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, color-mix(in oklab, var(--secondary) 16%, var(--background)) 0%, color-mix(in oklab, var(--secondary) 6%, var(--background)) 48%, var(--background) 100%);
+}
+
+.hills {
+  display: block;
+  width: 100%;
+}
+
+.far {
+  fill: color-mix(in oklab, var(--secondary) 16%, var(--background));
+}
+
+.mid {
+  fill: color-mix(in oklab, var(--secondary) 32%, var(--background));
+}
+
+.near {
+  fill: color-mix(in oklab, var(--secondary) 56%, var(--background));
+}
+
+.front {
+  fill: color-mix(in oklab, var(--secondary) 86%, var(--foreground));
+}
+
+.rows {
+  fill: none;
+  stroke: color-mix(in oklab, var(--secondary) 40%, var(--background));
+  stroke-width: 1;
+  opacity: 0.55;
+}
+
+.trunk {
+  fill: color-mix(in oklab, var(--foreground) 78%, var(--secondary));
+}
+
+.branch {
+  fill: none;
+  stroke: color-mix(in oklab, var(--foreground) 78%, var(--secondary));
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.shadow {
+  fill: color-mix(in oklab, var(--secondary) 40%, var(--foreground));
+  opacity: 0.35;
+}
+
+.leafDark {
+  fill: color-mix(in oklab, var(--secondary) 50%, var(--foreground));
+}
+
+.leafMid {
+  fill: color-mix(in oklab, var(--secondary) 74%, var(--foreground));
+}
+
+.leafLight {
+  fill: color-mix(in oklab, var(--secondary) 70%, var(--background));
+  opacity: 0.6;
+}

@@ -1,0 +1,327 @@
+/* =====================================================================
+   PALETTE OS — DESIGN TOKENS & BASE STYLES
+   Shared by the landing page, auth screens and the Studio.
+   Component styles live next to their components as CSS Modules.
+   ===================================================================== */
+
+:root {
+  /* ---- Brand: two colors only ----------------------------------------
+     Primary = coral #EB3F27, secondary = ink #111113. Everything else is a
+     neutral, or a tint/shade of these two chosen for WCAG contrast:
+       --brand-primary-strong  fills behind small white text (4.6:1)
+       --brand-primary-text    coral text on white, canvas or the soft tint (4.8:1+)
+       --brand-primary-on-dark coral text on ink and ink cards (4.9:1+)
+     Palette swatches, interface previews and photos are content and keep their colors. */
+  --brand-primary: #eb3f27;
+  --brand-primary-strong: #db3520;
+  --brand-primary-hover: #c42d18;
+  --brand-primary-text: #c2301b;
+  --brand-primary-soft: #fdeae6;
+  --brand-primary-tint: #fbd5cd;
+  --brand-primary-on-dark: #f06a55;
+  --brand-secondary: #111113;
+  --brand-secondary-hover: #26262b;
+  --brand-secondary-soft: #ececee;
+
+  /* Neutral tone tokens */
+  --bg-canvas: #f4f4f6;
+  --bg-surface: #ffffff;
+  --bg-alt: #ebeaee;
+  --ink-primary: #121214;
+  --ink-secondary: #4e4e58;
+  --ink-muted: #67666f;
+  --ink-strong: var(--brand-secondary);
+  --line-subtle: rgba(18, 18, 20, 0.08);
+  --line-medium: rgba(18, 18, 20, 0.14);
+
+  /* Status in brand colors; always paired with an icon or a label */
+  --ok-ink: var(--brand-secondary);
+  --ok-bg: var(--brand-secondary-soft);
+  --warn-ink: var(--brand-primary-text);
+  --warn-bg: var(--brand-primary-soft);
+  --danger: var(--brand-primary-text);
+  --danger-bg: var(--brand-primary-soft);
+
+  /* Elevation */
+  --shadow-sm: 0 2px 6px -1px rgba(0, 0, 0, 0.04), 0 1px 3px rgba(0, 0, 0, 0.02);
+  --shadow-md: 0 12px 32px -8px rgba(18, 18, 20, 0.08), 0 4px 12px -2px rgba(18, 18, 20, 0.04);
+  --shadow-lg: 0 30px 70px -15px rgba(18, 18, 20, 0.14), 0 10px 24px -5px rgba(18, 18, 20, 0.05);
+
+  /* Typography (font families injected by next/font on <html>): Poppins everywhere, mono for code */
+  --sans: var(--font-sans), system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: var(--font-mono), ui-monospace, monospace;
+
+  /* Motion */
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-fluid: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Transparency checkerboard */
+  --checker: repeating-conic-gradient(#d9d9de 0% 25%, #ffffff 0% 50%) 50% / 12px 12px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+img,
+svg,
+canvas,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink-primary);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+::selection {
+  background: rgba(235, 63, 39, 0.2);
+}
+
+/* ---------- Utilities ---------- */
+.skip-link {
+  position: absolute;
+  top: -50px;
+  left: 20px;
+  background: var(--ink-primary);
+  color: #fff;
+  padding: 8px 16px;
+  border-radius: 99px;
+  z-index: 2000;
+  font-size: 0.85rem;
+  transition: top 0.2s;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.wrap {
+  width: min(1320px, calc(100% - 48px));
+  margin-inline: auto;
+}
+
+.center {
+  text-align: center;
+}
+
+/* Display headings */
+.display {
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+}
+
+/* Accent words inside headings: coral, same weight */
+.accent {
+  font-style: normal;
+  color: var(--brand-primary-text);
+}
+
+.mono {
+  font-family: var(--mono);
+}
+
+.mini-pill-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--brand-primary-text);
+  background: var(--brand-primary-soft);
+  border: 1px solid rgba(235, 63, 39, 0.16);
+  padding: 4px 12px;
+  border-radius: 9999px;
+  margin-bottom: 14px;
+}
+
+.section-badge-header {
+  margin-bottom: 48px;
+}
+
+.section-title {
+  font-size: clamp(1.9rem, 3.6vw, 2.85rem);
+  color: var(--ink-primary);
+  margin-bottom: 12px;
+}
+
+.section-sub {
+  font-size: clamp(0.95rem, 1.4vw, 1.08rem);
+  color: var(--ink-secondary);
+  max-width: 640px;
+  margin-inline: auto;
+  line-height: 1.55;
+}
+
+/* Pill buttons shared across marketing, auth and Studio chrome */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 9999px;
+  font-weight: 600;
+  font-size: 0.88rem;
+  padding: 9px 18px;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: background 0.2s, color 0.2s, box-shadow 0.2s, transform 0.2s var(--ease-spring), border-color 0.2s;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn:disabled {
+  opacity: 0.55;
+}
+
+.btn-dark {
+  background: var(--ink-strong);
+  color: #fff;
+}
+
+.btn-dark:hover:not(:disabled) {
+  background: var(--brand-secondary-hover);
+}
+
+.btn-coral {
+  background: var(--brand-primary-strong);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(235, 63, 39, 0.3);
+}
+
+.btn-coral:hover:not(:disabled) {
+  background: var(--brand-primary-hover);
+  box-shadow: 0 6px 20px rgba(235, 63, 39, 0.4);
+}
+
+.btn-light {
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+  border: 1px solid var(--line-medium);
+}
+
+.btn-light:hover:not(:disabled) {
+  border-color: var(--ink-primary);
+}
+
+.btn-ghost {
+  color: var(--ink-secondary);
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background: rgba(0, 0, 0, 0.05);
+  color: var(--ink-primary);
+}
+
+.btn-sm {
+  font-size: 0.8rem;
+  padding: 6px 12px;
+}
+
+.btn-lg {
+  font-size: 1rem;
+  padding: 13px 28px;
+}
+
+.kbd {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.spinner {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  animation: spin 0.7s linear infinite;
+  flex: none;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

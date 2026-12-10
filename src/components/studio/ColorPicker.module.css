@@ -1,0 +1,225 @@
+.picker {
+  display: grid;
+  gap: 12px;
+}
+
+/* ---------- Saturation / brightness area ---------- */
+.area {
+  position: relative;
+  height: 168px;
+  border-radius: 12px;
+  background-image: linear-gradient(to top, #000, rgba(0, 0, 0, 0)), linear-gradient(to right, #fff, rgba(255, 255, 255, 0));
+  cursor: crosshair;
+  touch-action: none;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+  outline-offset: 3px;
+}
+
+.thumb {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  border: 3px solid #fff;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.3), 0 2px 6px rgba(0, 0, 0, 0.3);
+  pointer-events: none;
+}
+
+/* ---------- Sliders ---------- */
+.sliders {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sliderStack {
+  flex: 1;
+  display: grid;
+  gap: 10px;
+}
+
+.range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 12px;
+  border-radius: 9999px;
+  background: transparent;
+  cursor: pointer;
+  display: block;
+}
+
+.hue {
+  background: linear-gradient(to right, #f00 0%, #ff0 17%, #0f0 33%, #0ff 50%, #00f 67%, #f0f 83%, #f00 100%);
+}
+
+.alphaTrack {
+  display: block;
+  border-radius: 9999px;
+  background: var(--checker);
+}
+
+.alpha {
+  background: linear-gradient(to right, transparent, var(--to));
+}
+
+.range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  border: none;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25), 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+.range::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  border: none;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25), 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+.range:focus-visible {
+  outline: 2px solid var(--ink-primary);
+  outline-offset: 3px;
+}
+
+.preview {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--checker);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.1);
+  flex: none;
+}
+
+.preview span {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.dropper {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line-medium);
+  background: var(--bg-surface);
+  color: var(--ink-secondary);
+  flex: none;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.dropper:hover {
+  border-color: var(--ink-primary);
+  color: var(--ink-primary);
+}
+
+/* ---------- Inputs ---------- */
+.fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 96px;
+  gap: 8px;
+}
+
+.channels {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--line-medium);
+  border-radius: 9px;
+  background: var(--bg-surface);
+  transition: border-color 0.2s, box-shadow 0.2s;
+  min-width: 0;
+}
+
+.field:focus-within {
+  border-color: var(--ink-primary);
+  box-shadow: 0 0 0 3px rgba(18, 18, 20, 0.08);
+}
+
+.field:has(input[aria-invalid='true']) {
+  border-color: var(--danger);
+}
+
+.field span {
+  padding-left: 9px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  letter-spacing: 0.04em;
+}
+
+.field input {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  padding: 7px 8px;
+  color: var(--ink-primary);
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+.field input::-webkit-outer-spin-button,
+.field input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.hexField input {
+  text-transform: uppercase;
+}
+
+.field em {
+  font-style: normal;
+  font-size: 0.7rem;
+  color: var(--ink-muted);
+  padding-right: 8px;
+}
+
+.modeRow {
+  display: grid;
+  gap: 8px;
+}
+
+.modes {
+  display: inline-flex;
+  justify-self: start;
+  padding: 2px;
+  gap: 2px;
+  border-radius: 9999px;
+  background: var(--bg-canvas);
+  border: 1px solid var(--line-subtle);
+}
+
+.mode {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 9999px;
+  color: var(--ink-muted);
+}
+
+.mode[aria-pressed='true'] {
+  background: var(--ink-strong);
+  color: #fff;
+}

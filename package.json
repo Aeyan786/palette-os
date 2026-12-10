@@ -1,21 +1,23 @@
 {
   "name": "palette-os",
-  "version": "1.0.0",
-  "description": "Palette OS — Autonomous Color Space Architecture & Living UI Design System Engine",
-  "main": "server.js",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Palette OS — test color palettes on real website and dashboard interfaces.",
   "scripts": {
-    "start": "node server.js",
-    "dev": "node server.js"
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint ."
   },
-  "keywords": [
-    "palette-os",
-    "color-space",
-    "oklch",
-    "design-systems",
-    "accessibility",
-    "wcag",
-    "apca"
-  ],
   "author": "RAF3YX0X0",
-  "license": "MIT"
+  "license": "MIT",
+  "dependencies": {
+    "next": "^16.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.1"
+  }
 }

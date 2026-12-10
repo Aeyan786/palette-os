@@ -1,0 +1,343 @@
+/* =====================================================================
+   Preview kit — primitives used inside the website / dashboard previews.
+   The previews are static pictures of an interface (rendered `inert`), so on/off
+   states come from a `data-on` attribute rather than live ARIA state.
+   Everything reads the palette's CSS variables set by themeVars():
+   --primary --secondary --background --foreground --accent --border --muted
+   (+ -rgb channels), --on-*, --*-hover, --muted-foreground, --surface, --soft,
+   --success / --warning / --danger.
+   ===================================================================== */
+
+.scope {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.5;
+  container-type: inline-size;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* A palette's font pairing (Studio): body text everywhere, the heading face on titles */
+.scope[data-typography] {
+  font-family: var(--font-body);
+}
+
+.scope[data-typography] :is(h1, h2, h3) {
+  font-family: var(--font-heading);
+  font-weight: var(--font-heading-weight);
+}
+
+.scope *,
+.scope *::before,
+.scope *::after {
+  transition-property: background-color, border-color, color, fill, stroke, box-shadow, opacity, transform;
+  transition-duration: 0.2s;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border-radius: 9px;
+  font-weight: 600;
+  font-size: 13px;
+  padding: 8px 14px;
+  line-height: 1.2;
+  white-space: nowrap;
+  border: 1px solid transparent;
+}
+
+.btnPrimary {
+  composes: btn;
+  background: var(--primary);
+  color: var(--on-primary);
+  box-shadow: 0 1px 2px rgb(var(--primary-rgb) / 0.3);
+}
+
+.btnPrimary:hover {
+  background: var(--primary-hover);
+}
+
+.btnPrimary:active {
+  background: var(--primary-active);
+  transform: translateY(1px);
+}
+
+.btnSecondary {
+  composes: btn;
+  background: var(--secondary);
+  color: var(--on-secondary);
+}
+
+.btnSecondary:hover {
+  background: var(--secondary-hover);
+}
+
+.btnSecondary:active {
+  transform: translateY(1px);
+}
+
+.btnOutline {
+  composes: btn;
+  background: var(--surface);
+  color: var(--foreground);
+  border-color: var(--border);
+}
+
+.btnOutline:hover {
+  border-color: rgb(var(--foreground-rgb) / 0.35);
+  background: var(--muted);
+}
+
+.btnOutline:active {
+  transform: translateY(1px);
+}
+
+.btnGhost {
+  composes: btn;
+  background: transparent;
+  color: var(--foreground);
+}
+
+.btnGhost:hover {
+  background: var(--muted);
+}
+
+.btnLink {
+  color: var(--primary);
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.btnLink:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---------- Badges ---------- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  white-space: nowrap;
+  line-height: 1.5;
+}
+
+.badgePrimary {
+  composes: badge;
+  background: rgb(var(--primary-rgb) / var(--soft));
+  color: var(--foreground);
+}
+
+.badgePrimary::before,
+.badgeSuccess::before,
+.badgeWarning::before,
+.badgeDanger::before,
+.badgeNeutral::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.badgePrimary::before {
+  background: var(--primary);
+}
+
+.badgeAccent {
+  composes: badge;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.badgeSuccess {
+  composes: badge;
+  background: rgb(var(--success-rgb) / 0.14);
+  color: var(--foreground);
+}
+
+.badgeSuccess::before {
+  background: var(--success);
+}
+
+.badgeWarning {
+  composes: badge;
+  background: rgb(var(--warning-rgb) / 0.16);
+  color: var(--foreground);
+}
+
+.badgeWarning::before {
+  background: var(--warning);
+}
+
+.badgeDanger {
+  composes: badge;
+  background: rgb(var(--danger-rgb) / 0.14);
+  color: var(--foreground);
+}
+
+.badgeDanger::before {
+  background: var(--danger);
+}
+
+.badgeNeutral {
+  composes: badge;
+  background: var(--muted);
+  color: var(--muted-foreground);
+}
+
+.badgeNeutral::before {
+  background: var(--muted-foreground);
+}
+
+/* ---------- Surfaces ---------- */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.muted {
+  color: var(--muted-foreground);
+}
+
+.divider {
+  border: none;
+  border-top: 1px solid var(--border);
+}
+
+/* ---------- Form controls ---------- */
+.input {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 8px 11px;
+  font-size: 13px;
+  color: var(--foreground);
+  outline: none;
+}
+
+.input::placeholder {
+  color: var(--muted-foreground);
+}
+
+.input:hover {
+  border-color: rgb(var(--foreground-rgb) / 0.3);
+}
+
+.input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgb(var(--primary-rgb) / 0.22);
+}
+
+.label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.toggle {
+  position: relative;
+  width: 34px;
+  height: 20px;
+  border-radius: 9999px;
+  background: var(--border);
+  flex: none;
+}
+
+.toggle::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  transition: transform 0.2s var(--ease-spring);
+}
+
+.toggle[data-on] {
+  background: var(--primary);
+}
+
+.toggle[data-on]::after {
+  transform: translateX(14px);
+}
+
+.checkbox {
+  width: 16px;
+  height: 16px;
+  border-radius: 5px;
+  border: 1.5px solid rgb(var(--foreground-rgb) / 0.35);
+  background: var(--surface);
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  color: var(--on-primary);
+}
+
+.checkbox[data-on] {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+
+.segmented {
+  display: inline-flex;
+  background: var(--muted);
+  border-radius: 9px;
+  padding: 3px;
+  gap: 2px;
+}
+
+.segment {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 7px;
+  color: var(--muted-foreground);
+}
+
+.segment:hover {
+  color: var(--foreground);
+}
+
+.segment[data-on] {
+  background: var(--surface);
+  color: var(--foreground);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.12);
+}
+
+.avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: 700;
+  flex: none;
+  box-shadow: 0 0 0 2px var(--surface);
+}
+
+.iconTile {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  flex: none;
+}

@@ -1,0 +1,155 @@
+.hero {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: clamp(105px, 13vh, 125px);
+  padding-bottom: 30px;
+  overflow: hidden;
+  background-color: var(--bg-canvas);
+}
+
+.dotGrid {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(0, 0, 0, 0.09) 1.2px, transparent 1.2px);
+  background-size: 24px 24px;
+  mask-image: radial-gradient(ellipse at center, #000 40%, rgba(0, 0, 0, 0.3) 100%);
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 40%, rgba(0, 0, 0, 0.3) 100%);
+  pointer-events: none;
+}
+
+.top {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  pointer-events: none;
+  padding-inline: 16px;
+}
+
+.title {
+  font-size: clamp(2.5rem, 5.4vw, 4.5rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+  color: var(--ink-primary);
+}
+
+/* ---------- 3D amphitheater carousel ---------- */
+.stage {
+  position: relative;
+  width: 100%;
+  height: 400px;
+  margin: 8px 0 18px;
+  perspective: 800px; /* updated from JS to match the cylinder geometry */
+  perspective-origin: 50% 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+}
+
+.grabbing {
+  cursor: grabbing;
+}
+
+.track {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.card {
+  position: absolute;
+  width: 220px;
+  height: 316px;
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--brand-secondary);
+  box-shadow: 0 20px 45px -12px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.14);
+  transform-origin: center center;
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+  pointer-events: auto;
+  visibility: hidden; /* shown by the layout pass once positioned */
+}
+
+.cardMedia {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  -webkit-user-drag: none;
+}
+
+.markCard {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, #27272f 0%, #0d0d10 100%);
+  display: grid;
+  place-items: center;
+}
+
+.markCard img {
+  filter: drop-shadow(0 15px 30px rgba(235, 63, 39, 0.35));
+  transform: rotate(-5deg);
+}
+
+/* ---------- Lower hero ---------- */
+.bottom {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  width: min(720px, calc(100% - 32px));
+  margin-inline: auto;
+}
+
+.tagline {
+  font-size: clamp(1.15rem, 2vw, 1.45rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  color: var(--ink-primary);
+  margin-bottom: 18px;
+}
+
+.tagline em {
+  font-style: normal;
+  color: var(--brand-primary-text);
+}
+
+.ctas {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@media (max-width: 640px) {
+  .stage {
+    height: 300px;
+  }
+  .card {
+    width: 156px;
+    height: 224px;
+    border-radius: 14px;
+  }
+  .ctas :global(.btn) {
+    flex: 1 1 200px;
+  }
+}

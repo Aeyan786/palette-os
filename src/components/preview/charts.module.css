@@ -1,0 +1,170 @@
+.chart {
+  position: relative;
+}
+
+.chartHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.legend {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  font-size: 12px;
+  color: var(--muted-foreground);
+}
+
+.legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.lineKey {
+  display: inline-block;
+  width: 14px;
+  height: 2.5px;
+  border-radius: 2px;
+}
+
+.rectKey {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+.plot {
+  position: relative;
+  width: 100%;
+}
+
+.svg {
+  display: block;
+  overflow: visible;
+}
+
+.grid {
+  stroke: var(--border);
+  stroke-width: 1;
+}
+
+.axis {
+  fill: var(--muted-foreground);
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.endLabel {
+  fill: var(--foreground);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.ring {
+  stroke: var(--surface);
+  stroke-width: 2;
+}
+
+/* ---------- Bar list ---------- */
+.barList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.barRow {
+  position: relative;
+}
+
+.barLabel {
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+
+.barTrack {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.bar {
+  height: 10px;
+  border-radius: 0 4px 4px 0;
+  min-width: 2px;
+}
+
+.barValue {
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Segmented bar ---------- */
+.segBar {
+  display: flex;
+  gap: 2px;
+  height: 28px;
+}
+
+.seg {
+  border-radius: 4px;
+  min-width: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  padding-left: 7px;
+  white-space: nowrap;
+  overflow: visible;
+}
+
+/* ---------- Sparkline & meter ---------- */
+.spark {
+  overflow: visible;
+  flex: 0 1 96px;
+  min-width: 44px;
+  height: auto;
+}
+
+.meter + .meter {
+  margin-top: 12px;
+}
+
+.meterHead {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  margin-bottom: 5px;
+}
+
+.meterValue {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.meterTrack {
+  height: 8px;
+  border-radius: 9999px;
+  background: var(--muted);
+  overflow: hidden;
+}
+
+.meterTrack span {
+  display: block;
+  height: 100%;
+  border-radius: 9999px;
+  transition: width 0.4s var(--ease-fluid), background-color 0.25s;
+}
+
+.meterDetail {
+  font-size: 11px;
+  color: var(--muted-foreground);
+  margin-top: 3px;
+}
